@@ -2,7 +2,7 @@ import { createOpenAI } from '@ai-sdk/openai';
 import { createAnthropic } from '@ai-sdk/anthropic';
 import { createGoogleGenerativeAI } from '@ai-sdk/google';
 import { generateText, generateImage, LanguageModel } from 'ai';
-import type { ImageModelV3 } from '@ai-sdk/provider';
+import type { ImageModelV4 } from '@ai-sdk/provider';
 import { ModelConfig, ProviderConfig } from './config.js';
 
 export interface ModelDetails {
@@ -17,11 +17,11 @@ export interface ProviderInstance {
   models: string[];
   modelDetails: ModelDetails[];
   getModel: (modelId: string) => LanguageModel;
-  getImageModel?: (modelId: string) => ImageModelV3;
+  getImageModel?: (modelId: string) => ImageModelV4;
 }
 
 type ProviderFactory = (modelId: string) => LanguageModel;
-type ImageProviderFactory = (modelId: string) => ImageModelV3;
+type ImageProviderFactory = (modelId: string) => ImageModelV4;
 
 /**
  * Default models for each provider if not specified in config
@@ -95,11 +95,6 @@ const DEFAULT_MODELS: Record<string, ModelDetails[]> = {
     {
       id: 'gemini-3.1-flash-image-preview',
       description: 'Gemini Nano Banana 2 — native image generation with 4K resolution support.',
-      capability: 'image',
-    },
-    {
-      id: 'imagen-4.0-generate-001',
-      description: 'Google Imagen 4 standard dedicated image generation.',
       capability: 'image',
     },
   ],
@@ -195,22 +190,14 @@ export async function promptModel(
 ): Promise<string> {
   const model = providerInstance.getModel(modelId);
 
-  const messages: Array<{ role: 'system' | 'user'; content: string }> = [];
-
-  if (options?.systemPrompt) {
-    messages.push({ role: 'system', content: options.systemPrompt });
-  }
-
-  messages.push({ role: 'user', content: prompt });
-
-  const generateOptions: Parameters<typeof generateText>[0] = {
+  const result = await generateText({
     model,
-    messages,
-    ...(options?.temperature !== undefined && { temperature: options.temperature }),
-    ...(options?.maxTokens !== undefined && { maxTokens: options.maxTokens }),
-  };
-
-  const result = await generateText(generateOptions);
+    prompt,
+    instructions: options?.systemPrompt,
+    temperature: options?.temperature,
+    maxOutputTokens: options?.maxTokens,
+    telemetry: { isEnabled: false },
+  });
 
   return result.text;
 }

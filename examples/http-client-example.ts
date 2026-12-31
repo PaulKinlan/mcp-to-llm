@@ -13,7 +13,6 @@
  */
 
 import { EventSource } from 'eventsource';
-import fetch from 'node-fetch';
 
 const SERVER_URL = 'http://127.0.0.1:3000';
 

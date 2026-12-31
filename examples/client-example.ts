@@ -62,7 +62,7 @@ async function main() {
       arguments: {}
     });
     
-    if (listResult.content[0].type === 'text') {
+    if (Array.isArray(listResult.content) && listResult.content[0]?.type === 'text') {
       const providers = JSON.parse(listResult.content[0].text);
       console.log('Configured providers:');
       providers.forEach((provider: any) => {
@@ -102,7 +102,7 @@ async function main() {
             }
           });
 
-          if (promptResult.content[0].type === 'text') {
+          if (Array.isArray(promptResult.content) && promptResult.content[0]?.type === 'text') {
             console.log('Response:');
             console.log(promptResult.content[0].text);
             console.log();

@@ -2,6 +2,8 @@
 
 This directory contains example code demonstrating how to use the mcp-to-llm server.
 
+Use Node.js 22 or newer. The HTTP example uses Node’s built-in `fetch`.
+
 ## Client Example
 
 The `client-example.ts` demonstrates how to:
