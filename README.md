@@ -8,13 +8,15 @@ An MCP (Model Context Protocol) server that exposes LLM (Large Language Model) p
 - **Multiple API Keys**: Support multiple instances of the same provider with different API keys
 - **Standardized Interface**: Built on the AI SDK for consistent API interactions
 - **Optional Model Metadata**: Add per-model descriptions so `list` can surface capabilities and intended use
-- **Image Generation**: Generate images via OpenAI (gpt-image-1) and Google (Gemini Nano Banana, Imagen 4)
+- **Image Generation**: Generate images via OpenAI (gpt-image-1) and Google (Gemini Nano Banana)
 - **Three MCP Tools**:
   - `list`: Lists all configured providers, their available models, capabilities, and descriptions
   - `prompt`: Send prompts to any configured text LLM instance
   - `generate_image`: Generate images using configured image models
 
 ## Installation
+
+Requires Node.js 22 or newer. If upgrading from AI SDK 6, replace Google Imagen entries in your config with a Gemini image model such as `gemini-2.5-flash-image`. The Google provider no longer supports Imagen.
 
 ```bash
 npm install
@@ -253,7 +255,7 @@ Generate images using a configured image model.
 
 **Input Parameters**:
 - `providerId` (required): The ID of the provider instance to use
-- `model` (required): The image model ID (e.g., "gpt-image-1", "gemini-2.5-flash-image", "imagen-4.0-generate-001")
+- `model` (required): The image model ID (e.g., "gpt-image-1", "gemini-2.5-flash-image")
 - `prompt` (required): The prompt describing the image to generate
 - `n` (optional): Number of images to generate (1-10)
 - `size` (optional): Image size as WxH (e.g., "1024x1024"). Provider-dependent.
@@ -274,7 +276,7 @@ Generate images using a configured image model.
 
 **Available Image Models**:
 - **OpenAI**: `gpt-image-1`
-- **Google**: `gemini-2.5-flash-image` (Nano Banana), `gemini-3-pro-image-preview` (Nano Banana Pro), `gemini-3.1-flash-image-preview` (Nano Banana 2), `imagen-4.0-generate-001` (Imagen 4)
+- **Google**: `gemini-2.5-flash-image` (Nano Banana), `gemini-3-pro-image-preview` (Nano Banana Pro), `gemini-3.1-flash-image-preview` (Nano Banana 2)
 - **Anthropic**: No image generation support
 
 ## Use Cases

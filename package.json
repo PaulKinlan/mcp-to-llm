@@ -13,7 +13,7 @@
     "start:http": "node dist/server.js --http",
     "dev": "tsx src/server.ts",
     "dev:http": "tsx src/server.ts --http",
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "node --test test/*.test.js",
     "test-config": "tsx src/test-config.ts",
     "example": "tsx examples/client-example.ts"
   },
@@ -31,15 +31,20 @@
     "@ai-sdk/anthropic": "^4.0.125",
     "@ai-sdk/google": "^4.0.145",
     "@ai-sdk/openai": "^4.0.140",
-    "@types/express": "^5.0.6",
+    "@ai-sdk/provider": "^4.0.43",
+    "@modelcontextprotocol/sdk": "^1.32.3",
     "ai": "^7.1.14",
     "express": "^5.2.1",
     "zod": "^4.2.0"
   },
   "devDependencies": {
-    "@modelcontextprotocol/sdk": "^1.32.3",
-    "@types/node": "^26.6.12",
+    "@types/express": "^5.0.6",
+    "@types/node": "^22",
+    "eventsource": "^3.0.7",
     "tsx": "^4.23.16",
-    "typescript": "^7.1.2"
+    "typescript": "7.1.2"
+  },
+  "engines": {
+    "node": ">=22"
   }
 }

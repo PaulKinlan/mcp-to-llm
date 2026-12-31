@@ -121,7 +121,7 @@ Choose the smallest useful verification set for the change, and state what you r
 
 ## Command Notes
 
-- `npm test` is currently a placeholder command that exits with an error. Do not report it as the project test suite.
+- Run `npm test` after `npm run build` for offline provider tests against compiled output. CI also runs `npm run test-config` with `MCP_LLM_CONFIG=config.example.json` on Node 22 and 24.
 - `dist/` is generated output. Prefer editing `src/` files unless the user explicitly asks otherwise.
 - The server reads configuration from `config.json` by default, or from `MCP_LLM_CONFIG` / `MCP_LLM_PROVIDERS`.
 

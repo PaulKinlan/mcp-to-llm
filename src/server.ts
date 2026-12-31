@@ -141,7 +141,7 @@ class LLMServer {
               },
               model: {
                 type: 'string',
-                description: 'The image model ID (e.g., gpt-image-1, imagen-4.0-generate-001)',
+                description: 'The image model ID (e.g., gpt-image-1, gemini-2.5-flash-image)',
               },
               prompt: {
                 type: 'string',

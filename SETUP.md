@@ -4,6 +4,8 @@ This guide will help you set up and use the mcp-to-llm server with various MCP c
 
 ## Initial Setup
 
+Requires Node.js 22 or newer. If upgrading from AI SDK 6, replace Google Imagen entries in your config with a Gemini image model such as `gemini-2.5-flash-image`. The Google provider no longer supports Imagen.
+
 1. **Clone and Install**
    ```bash
    git clone https://github.com/PaulKinlan/mcp-to-llm.git
@@ -230,7 +232,7 @@ Each provider in your `config.json` supports these fields:
 - `models` (optional): Array of model IDs or `{ id, description, capability }` objects to expose. Defaults include both text and image models per provider.
 - `capability` (optional): `"text"` (default) or `"image"`. Image models are used with `generate_image`, text models with `prompt`.
 
-If you specify custom models, include image models explicitly for image generation support. Available image models include `gpt-image-1` (OpenAI), `gemini-2.5-flash-image` / `gemini-3-pro-image-preview` / `gemini-3.1-flash-image-preview` / `imagen-4.0-generate-001` (Google).
+If you specify custom models, include image models explicitly for image generation support. Available image models include `gpt-image-1` (OpenAI), `gemini-2.5-flash-image` / `gemini-3-pro-image-preview` / `gemini-3.1-flash-image-preview` (Google).
 
 ### Environment Variables
 
